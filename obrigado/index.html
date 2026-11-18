@@ -375,131 +375,50 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 #cal-inline{min-height:620px;width:100%;overflow:auto}
 .cal-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:300px;text-align:center;padding:40px 20px;color:var(--muted)}
 .cal-box.loaded .cal-fallback{display:none}
+.short-inc{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;max-width:820px}
+.short-inc span{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:99px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);font-size:15px;font-weight:500;letter-spacing:-.01em}
+.short-inc i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(196,255,77,.12);color:var(--accent);font-size:13px}
+.short-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;margin-top:34px}
+.short-cta p{color:var(--muted);font-size:16px}
+.short-cta p b{color:var(--text);font-weight:500}
+.ok-hero{padding:130px 0 64px!important}
+@media (max-width:560px){.short-inc span{font-size:14px}.short-cta .btn{width:100%}}
 </style>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="/" class="logo"><i></i>Antigravidade Club</a>
-    <a href="#agendar" class="btn btn-primary btn-sm">Agendar conversa</a>
+    <a href="#agendar" class="btn btn-primary btn-sm">Agendar</a>
   </div>
 </header>
 
 <main>
-<!-- CONFIRMAÇÃO -->
+<!-- 1. CONFIRMAÇÃO + MENTORIA -->
 <section class="hero ok-hero">
   <div class="aurora" aria-hidden="true"><b></b><b></b><b></b></div>
   <div class="wrap">
-    <span class="ok-badge rv"><i>✓</i>Compra confirmada</span>
-    <h1 class="split">Seu primeiro passo <span class="hl">começou.</span> <span class="soft">Bem-vindo ao clube.</span></h1>
-    <p class="lead rv d1">Você acabou de garantir o acesso ao <strong>Seu Primeiro Passo no Digital</strong>. Agora é com você: faz esses três movimentos ainda hoje.</p>
-    <div class="steps">
-      <div class="step rv"><span class="n">01</span><h3>Abra seu e-mail</h3><p>O acesso chega no e-mail que você usou na compra. Não achou? Olha no spam e na aba promoções.</p></div>
-      <div class="step rv d1"><span class="n">02</span><h3>Assista na ordem</h3><p>São 13 passos pensados em sequência. Criar, vender, soltar pro mundo e crescer. Não pula etapa.</p></div>
-      <div class="step rv d2"><span class="n">03</span><h3>Aplique o primeiro passo hoje</h3><p>Cada passo termina em algo concreto. Quem aplica no mesmo dia é quem vê resultado primeiro.</p></div>
+    <span class="ok-badge rv"><i>✓</i>Compra confirmada · acesso enviado pro seu e-mail</span>
+    <h1 class="split">Seu primeiro passo <span class="hl">começou.</span> <span class="soft">Quer dar o próximo comigo?</span></h1>
+    <p class="lead rv d1">Na <strong>Mentoria 1x1</strong>, eu olho o seu negócio de perto e a gente constrói junto o seu próximo salto no digital.</p>
+    <div class="short-inc rv d2">
+      <span><i>◉</i>1 encontro por mês, online e 1x1</span>
+      <span><i>✆</i>Meu WhatsApp pessoal</span>
+      <span><i>◆</i>Plano feito pro seu caso</span>
+      <span><i>↗</i>Mínimo de 3 meses</span>
+    </div>
+    <div class="short-cta rv d3">
+      <a href="#agendar" class="btn btn-primary">Agendar minha conversa <span class="arr">→</span></a>
+      <p><b>R$3 a 5 mil/mês</b>, de acordo com a sua demanda e o seu caso.</p>
     </div>
   </div>
 </section>
 
-<!-- PONTE -->
-<div class="bridge">
-  <div class="wrap">
-    <span class="label scramble">Antes de você ir</span>
-    <h2 class="h2 split">Quer chegar lá mais rápido? <span class="soft">Faz isso comigo.</span></h2>
-    <p class="rv">O curso te dá o mapa. A mentoria coloca eu do seu lado, olhando o seu negócio, a sua oferta e os seus números.</p>
-  </div>
-</div>
-
-<!-- MENTORIA -->
-<section id="mentoria" style="padding-top:clamp(40px,6vw,80px)">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="label scramble">Mentoria 1x1 com Caio Lima</span>
-        <h2 class="split" style="margin-top:20px">Seu caso, <span class="soft">com acompanhamento de perto.</span></h2>
-      </div>
-      <p class="rv">Nada de turma, nada de aula gravada. É você e eu, construindo o seu próximo salto no digital, mês a mês.</p>
-    </div>
-
-    <div class="m-grid">
-      <ul class="inc">
-        <li class="rv"><span class="ic">◉</span><div><b>1 encontro por mês, ao vivo e 1x1</b><span>Uma reunião online só nossa pra destravar o seu momento, revisar o que foi feito e definir o próximo movimento.</span></div></li>
-        <li class="rv d1"><span class="ic">✆</span><div><b>Meu número pessoal</b><span>Acesso direto a mim no WhatsApp entre os encontros. Travou numa decisão? Me chama.</span></div></li>
-        <li class="rv d2"><span class="ic">◆</span><div><b>Um plano feito pro seu caso</b><span>Oferta, comunicação, lançamento e crescimento aplicados ao seu negócio, não a um exemplo genérico.</span></div></li>
-        <li class="rv d3"><span class="ic">↗</span><div><b>3 meses, no mínimo</b><span>Tempo pra criar, colocar no ar e ajustar com dado real. Resultado de verdade não sai em uma conversa só.</span></div></li>
-      </ul>
-
-      <div class="price-card invest rv d1">
-        <div class="pc-top"><span class="pc-name">Mentoria 1x1</span><span class="badge">Vagas limitadas</span></div>
-        <div class="from" style="text-decoration:none">Investimento mensal</div>
-        <div class="price"><span class="cur">R$</span><span class="val">3 a 5 mil</span><span class="per">/mês</span></div>
-        <div class="price-note">O valor exato depende da sua demanda e do seu caso</div>
-        <div class="terms">
-          <div><small>Formato</small><b>Online, 1x1</b></div>
-          <div><small>Frequência</small><b>1 encontro/mês</b></div>
-          <div><small>Suporte</small><b>WhatsApp direto</b></div>
-          <div><small>Duração mínima</small><b>3 meses</b></div>
-        </div>
-        <a href="#agendar" class="btn btn-primary">Quero conversar com o Caio <span class="arr">→</span></a>
-        <div class="secure">Como é individual, atendo poucas pessoas por vez</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRA QUEM -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="split">É pra você <span class="soft">se...</span></h2>
-      <p class="rv">Prefiro ser direto aqui: a mentoria não é pra todo mundo. E tudo bem.</p>
-    </div>
-    <div class="fit">
-      <div class="col after rv"><h3>Faz sentido se você</h3><ul>
-        <li>Quer colocar uma oferta no ar ou fazer o seu negócio digital crescer de verdade</li>
-        <li>Está disposto a executar entre um encontro e outro</li>
-        <li>Quer alguém experiente olhando o seu caso, e não uma fórmula pronta</li>
-        <li>Consegue se comprometer com pelo menos 3 meses</li>
-      </ul></div>
-      <div class="col before rv d1"><h3>Não é pra você se</h3><ul>
-        <li>Está procurando um atalho mágico ou dinheiro fácil</li>
-        <li>Quer que alguém faça tudo no seu lugar</li>
-        <li>Ainda não tem tempo pra aplicar o que a gente combinar</li>
-        <li>Quer testar por um mês só e ver no que dá</li>
-      </ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- COMO FUNCIONA -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="label scramble">Como funciona</span>
-        <h2 class="split" style="margin-top:20px">Três passos <span class="soft">pra começar.</span></h2>
-      </div>
-    </div>
-    <div class="how">
-      <div class="rv"><span class="n">01</span><h3>Agenda uma conversa</h3><p>Escolhe um horário logo abaixo. São 60 minutos por vídeo, confirmados na hora.</p></div>
-      <div class="rv d1"><span class="n">02</span><h3>Eu entendo o seu caso</h3><p>Você me conta onde está e onde quer chegar. Eu te digo com sinceridade se e como posso ajudar.</p></div>
-      <div class="rv d2"><span class="n">03</span><h3>Fechamos o seu plano</h3><p>Se fizer sentido pros dois, te passo o valor exato pro seu caso e a gente começa.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- AGENDA -->
+<!-- 2. AGENDA -->
 <section id="agendar" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="label scramble">Agende agora</span>
-        <h2 class="split" style="margin-top:20px">Escolhe o melhor <span class="soft">horário pra você.</span></h2>
-      </div>
-      <p class="rv">Ao confirmar, você recebe o link da chamada no seu e-mail.</p>
-    </div>
     <div class="cal-box rv" id="cal-box">
       <div class="cal-head">
-        <div><small>Reunião · 60 min · Online</small><b>1x1 com Caio Lima</b></div>
+        <div><small>Reunião · 60 min · Online</small><b>Escolhe o melhor horário pra você</b></div>
         <a href="https://cal.com/caio-lima-aavrxf/1x1-caio-lima" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Abrir em nova aba ↗</a>
       </div>
       <div id="cal-inline">
@@ -509,29 +428,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="label scramble">Dúvidas</span><h2 class="split" style="margin-top:20px">Sobre <span class="soft">a mentoria.</span></h2></div></div>
-    <div class="faq">
-      <details><summary>Por que o valor varia de R$3 mil a R$5 mil?</summary><p>Porque cada caso pede uma profundidade diferente. Na conversa eu entendo o seu momento, o tamanho do desafio e o quanto de acompanhamento você vai precisar, e te passo o valor exato.</p></details>
-      <details><summary>Por que no mínimo 3 meses?</summary><p>Porque é o tempo pra criar a oferta, colocar no ar e ajustar com dado real. Em um mês só dá pra começar, não pra ver o resultado.</p></details>
-      <details><summary>Como funcionam os encontros?</summary><p>Uma reunião online por mês, só eu e você. Entre os encontros, você fala comigo direto pelo meu WhatsApp pessoal.</p></details>
-      <details><summary>Preciso terminar o curso antes?</summary><p>Não precisa. Mas quanto mais você tiver aplicado, mais a gente aproveita o tempo juntos.</p></details>
-      <details><summary>A conversa de agendamento já é a mentoria?</summary><p>Não. Ela serve pra eu entender o seu caso e ver se faz sentido trabalharmos juntos. A mentoria começa depois que a gente fechar.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="final" style="padding-top:0">
-  <div class="wrap">
-    <span class="label scramble">Próximo passo</span>
-    <h2 class="h2 split">Bora dar o salto <span class="soft">juntos?</span></h2>
-    <p class="rv">Primeiro, abre seu e-mail e começa o curso. Depois, se quiser ir mais longe e mais rápido, me encontra na agenda.</p>
-    <a href="#agendar" class="btn btn-primary rv">Agendar minha conversa <span class="arr">→</span></a>
   </div>
 </section>
 </main>
