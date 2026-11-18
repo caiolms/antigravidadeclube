@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu Primeiro Passo no Digital · Antigravidade Club</title>
+<meta name="description" content="Do zero à sua primeira venda na internet. Em 90 minutos você aprende a criar uma oferta que vende e colocar ela no ar. R$57, acesso imediato e garantia de 7 dias.">
+<meta property="og:title" content="Do zero à sua primeira venda na internet · Antigravidade Club">
+<meta property="og:description" content="13 passos, 90 minutos: da oferta ao lançamento. R$57 com garantia de 7 dias.">
+<meta name="theme-color" content="#07070a">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a; --bg-2:#0e0e12; --card:rgba(255,255,255,.035);
+  --text:#f4f4f5; --muted:#9b9ba4; --dim:#63636c;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --accent:#c4ff4d; --glow-a:#3b3b42; --glow-b:#26262c;
+  --display:"Inter Tight",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(16px,4vw,48px); --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--display);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,iframe{display:block;max-width:100%}
+::selection{background:var(--accent);color:#000}
+
+/* grid lines + noise */
+.gridlines{position:fixed;inset:0;pointer-events:none;z-index:0;display:flex;justify-content:space-between;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.gridlines span{width:1px;height:100%;background:var(--line);opacity:.55}
+.noise{position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+main,header,footer{position:relative;z-index:2}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* labels */
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.label.plain::before{display:none}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(7,7,10,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,#bfc3cc 22%,#4a4d57 55%,#0c0c10 80%);box-shadow:0 0 0 1px var(--line-2)}
+.nav-mid{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.02)}
+.nav-mid a{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 14px;border-radius:99px;transition:.2s}
+.nav-mid a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+@media (max-width:860px){.nav-mid{display:none}}
+
+/* buttons */
+.btn{--h:56px;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:var(--h);padding:0 28px;border-radius:99px;font-weight:500;font-size:16px;letter-spacing:-.01em;cursor:pointer;border:0;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s;white-space:nowrap}
+.btn-primary{background:var(--text);color:#08080a;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 10px 40px -10px rgba(196,255,77,.45)}
+.btn-primary:hover{transform:translateY(-2px);background:var(--accent);box-shadow:0 0 0 1px var(--accent),0 16px 60px -10px rgba(196,255,77,.7)}
+.btn-primary .arr{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#08080a;color:var(--text);font-size:14px;margin-right:-14px;transition:transform .3s}
+.btn-primary:hover .arr{transform:rotate(-45deg)}
+.btn-ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn-sm{--h:40px;padding:0 18px;font-size:14px}
+
+/* hero */
+.hero{min-height:100svh;padding:120px 0 64px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.aurora{position:absolute;inset:-20% -10% auto;height:120%;pointer-events:none;z-index:-1;filter:blur(90px);opacity:.55}
+.aurora b{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aurora b:nth-child(1){width:46vw;height:46vw;left:48%;top:4%;background:var(--glow-a);animation:drift 18s ease-in-out infinite}
+.aurora b:nth-child(2){width:36vw;height:36vw;left:62%;top:30%;background:var(--glow-b);animation:drift 22s ease-in-out infinite reverse}
+.aurora b:nth-child(3){width:24vw;height:24vw;left:20%;top:52%;background:#1c1c21;animation:drift 26s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(-6vw,4vw) scale(1.15)}}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,112px);line-height:.92;letter-spacing:-.055em;font-weight:500;margin:26px 0 28px}
+.hero h1 .soft{color:#a1a1aa;font-weight:500}
+.hero h1 .hl{color:var(--accent);text-shadow:0 0 40px rgba(196,255,77,.35)}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);color:#c9c9d1;max-width:560px;letter-spacing:-.01em}
+.hero p.lead strong{color:var(--text);font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:36px}
+.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.trust span::before{content:"✓ ";color:var(--accent)}
+
+/* orb */
+.orb-stage{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center}
+.orb-float{position:absolute;inset:0;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-22px) rotate(2deg)}}
+.orb{position:absolute;inset:16%;border-radius:50%;
+  background:
+   radial-gradient(circle at 30% 24%,rgba(255,255,255,.95) 0 3%,rgba(255,255,255,.5) 7%,transparent 18%),
+   radial-gradient(circle at 70% 80%,rgba(255,255,255,.14),transparent 34%),
+   radial-gradient(circle at 20% 75%,rgba(160,160,170,.18),transparent 40%),
+   radial-gradient(circle at 50% 50%,#2c2f38 0,#15161b 55%,#050507 78%);
+  box-shadow:inset -30px -40px 80px rgba(0,0,0,.85),inset 20px 24px 60px rgba(255,255,255,.12),0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06)}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,transparent,rgba(255,255,255,.18),transparent 30%,rgba(196,255,77,.18),transparent 60%);mix-blend-mode:screen;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:absolute;inset:4%;border-radius:50%;border:1px solid rgba(255,255,255,.18);transform:rotateX(74deg) rotateZ(-18deg);box-shadow:0 0 30px rgba(196,255,77,.15)}
+.ring.r2{inset:-6%;border-color:rgba(255,255,255,.07);transform:rotateX(74deg) rotateZ(-18deg)}
+.ring::before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 20px var(--accent);top:50%;left:-6px;}
+.orb-shadow{position:absolute;left:24%;right:24%;bottom:-2%;height:8%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.12),transparent 70%);filter:blur(12px);animation:shadow 7s ease-in-out infinite}
+@keyframes shadow{50%{transform:scale(.8);opacity:.5}}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:14px;background:rgba(18,18,24,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line-2);font-size:14px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.chip small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.chip .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:rgba(196,255,77,.12);color:var(--accent);font-size:15px}
+.chip.c1{top:6%;left:-6%;animation:float 6s ease-in-out infinite .5s}
+.chip.c2{top:44%;right:-8%;animation:float 8s ease-in-out infinite 1s}
+.chip.c3{bottom:6%;left:2%;animation:float 7s ease-in-out infinite 2s}
+@media (max-width:960px){
+  .hero{padding-top:104px}
+  .hero-grid{grid-template-columns:1fr}
+  .orb-stage{max-width:340px;order:-1;margin:-10px auto -20px}
+  .chip{font-size:12px;padding:8px 12px 8px 8px}.chip .ic{width:26px;height:26px}
+  .chip.c1{left:-4%}.chip.c2{right:-4%}
+}
+@media (max-width:560px){
+  .hero{padding-top:84px;min-height:auto}
+  .orb-stage{max-width:230px;margin:0 auto -10px}
+  .chip{font-size:11px}.chip small{font-size:9px}
+  .chip.c1{left:-22%;top:2%}.chip.c2{right:-26%}.chip.c3{left:-18%;bottom:0}
+  .hero h1{margin:18px 0 18px}
+  .hero-cta .btn{width:100%}
+}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:rgba(255,255,255,.015)}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:marq 38s linear infinite}
+.marquee span{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;font-weight:500;color:#e4e4e7;display:flex;align-items:center;gap:48px}
+.marquee span::after{content:"✦";color:var(--accent);font-size:.6em}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(80px,12vw,150px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;margin-bottom:clamp(40px,6vw,72px);align-items:end}
+.sec-head h2,.h2{font-size:clamp(38px,5.6vw,80px);line-height:.95;letter-spacing:-.05em;font-weight:500}
+.sec-head h2 .soft,.h2 .soft{color:#a1a1aa;font-weight:500}
+.sec-head p{color:var(--muted);max-width:480px;justify-self:end;font-size:18px}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr;gap:16px}.sec-head p{justify-self:start}}
+
+/* video */
+.video-wrap{margin-top:0}
+.video-frame{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line-2);aspect-ratio:16/9;background:#000;box-shadow:0 40px 120px -40px rgba(0,0,0,.9)}
+/* player: o iframe fica mais alto que a moldura; a faixa de título (topo) e a marca (rodapé) do YouTube caem fora da área visível, e o vídeo 16:9 continua inteiro no meio */
+.vp-crop{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.vp-crop iframe,.vp-crop>div{position:absolute;left:0;width:100%;top:-90px;height:calc(100% + 180px);border:0}
+.vp-shield{position:absolute;inset:0;z-index:2;cursor:pointer}
+.vp-cover{position:absolute;inset:0;z-index:5;border:0;padding:0;cursor:pointer;background:#000;color:var(--text);font:inherit;text-align:left;transition:opacity .5s,visibility .5s}
+.vp-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.55);transform:scale(1.02);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.vp-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,10,.92) 0%,rgba(7,7,10,.5) 45%,transparent 75%),linear-gradient(0deg,rgba(7,7,10,.7),transparent 40%)}
+.vp-cover:hover img{transform:scale(1.06);filter:grayscale(.2) brightness(.65)}
+.vp-cover-info{position:absolute;left:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,48px);z-index:1;display:flex;flex-direction:column;gap:14px}
+.vp-cover-title{font-size:clamp(28px,4.6vw,64px);line-height:.95;letter-spacing:-.05em;font-weight:500}
+.vp-play{position:absolute;z-index:1;right:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,48px);width:clamp(64px,8vw,96px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--text);color:#08080a;box-shadow:0 0 0 10px rgba(255,255,255,.08),0 20px 60px -10px rgba(196,255,77,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.vp-play svg{width:38%;fill:currentColor;margin-left:6%}
+.vp-cover:hover .vp-play{transform:scale(1.08);background:var(--accent)}
+.vp.playing .vp-cover,.video-frame.started .vp-cover{opacity:0;visibility:hidden}
+.vp-center{position:absolute;z-index:3;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:rgba(7,7,10,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line-2);color:var(--text);opacity:0;transform:scale(.8);transition:.3s;pointer-events:none}
+.vp-center svg{width:34px;fill:currentColor;margin-left:4px}
+.video-frame.paused .vp-center{opacity:1;transform:none}
+.video-frame.paused .vp-crop{filter:brightness(.6)}
+.vp-crop{transition:filter .3s}
+.vp-bar{position:absolute;z-index:4;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:99px;background:rgba(10,10,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line-2);opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.video-frame.started:hover .vp-bar,.video-frame.started.paused .vp-bar,.video-frame.started.touch .vp-bar{opacity:1;transform:none;pointer-events:auto}
+.vp-btn{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.vp-btn:hover{background:rgba(255,255,255,.1)}
+.vp-btn svg{width:18px;height:18px;fill:currentColor}
+.vp-speed{width:auto;padding:0 10px;border-radius:99px;font-family:var(--mono);font-size:12px}
+.vp-time{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:40px;text-align:center}
+.vp-track{flex:1;height:18px;display:flex;align-items:center;position:relative;cursor:pointer}
+.vp-track::before,.vp-buf,.vp-prog{content:"";position:absolute;left:0;height:4px;border-radius:4px}
+.vp-track::before{right:0;background:rgba(255,255,255,.14)}
+.vp-buf{background:rgba(255,255,255,.22);width:0}
+.vp-prog{background:var(--accent);width:0;box-shadow:0 0 12px rgba(196,255,77,.5)}
+.vp-prog::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--text);transform:scale(0);transition:transform .2s}
+.vp-track:hover .vp-prog::after{transform:none}
+.i-play,.i-muted{display:none}
+.video-frame.paused .i-play,.video-frame.muted .i-muted{display:block}
+.video-frame.paused .i-pause,.video-frame.muted .i-vol{display:none}
+.video-frame:fullscreen{border-radius:0;border:0;aspect-ratio:auto}
+@media (max-width:560px){.vp-time#vp-dur,.vp-speed{display:none}.vp-bar{left:8px;right:8px;bottom:8px;gap:6px;padding:4px 8px}.vp-cover-info .label{display:none}.vp-center{width:64px;height:64px;margin:-32px 0 0 -32px}}
+.video-meta{display:flex;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* wins */
+.wins{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.win{padding:32px 28px 36px;border-right:1px solid var(--line);position:relative;background:var(--card);transition:background .4s}
+.win:last-child{border-right:0}
+.win:hover{background:rgba(196,255,77,.04)}
+.win .n{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.06em}
+.win h3{font-size:26px;line-height:1.05;letter-spacing:-.035em;font-weight:500;margin:56px 0 14px}
+.win p{color:var(--muted);font-size:16px}
+.win .tag{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(196,255,77,.3);border-radius:99px;padding:5px 10px}
+@media (max-width:960px){.wins{grid-template-columns:1fr 1fr}.win:nth-child(2){border-right:0}.win:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.wins{grid-template-columns:1fr}.win{border-right:0;border-bottom:1px solid var(--line)}.win:last-child{border-bottom:0}.win h3{margin-top:28px}}
+
+/* path / modules */
+.path{display:grid;grid-template-columns:320px 1fr;gap:clamp(24px,5vw,72px)}
+.phases{position:sticky;top:100px;align-self:start;display:flex;flex-direction:column;gap:6px}
+.phase-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;text-align:left;cursor:pointer;transition:.25s}
+.phase-btn b{display:block;font-weight:500;font-size:20px;letter-spacing:-.03em;color:inherit}
+.phase-btn small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.phase-btn .pn{font-family:var(--mono);font-size:12px}
+.phase-btn.on{color:var(--text);border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.phase-btn.on .pn{color:var(--accent)}
+.hacks{display:flex;flex-direction:column}
+.phase-title{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding:28px 0 10px;border-bottom:1px solid var(--line);scroll-margin-top:100px}
+.phase-title:first-child{padding-top:0}
+details.hack{border-bottom:1px solid var(--line)}
+details.hack summary{list-style:none;display:grid;grid-template-columns:52px 1fr 32px;align-items:center;gap:10px;padding:22px 0;cursor:pointer}
+details.hack summary::-webkit-details-marker{display:none}
+details.hack .hn{font-family:var(--mono);font-size:13px;color:var(--dim)}
+details.hack .ht{font-size:clamp(20px,2.2vw,28px);letter-spacing:-.035em;font-weight:500;transition:color .2s,transform .3s}
+details.hack summary:hover .ht{transform:translateX(6px)}
+details.hack .pm{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:transform .3s,background .3s;font-size:18px;color:var(--muted)}
+details.hack[open] .pm{transform:rotate(45deg);background:var(--accent);color:#000;border-color:var(--accent)}
+details.hack[open] .hn{color:var(--accent)}
+details.hack p{padding:0 44px 26px 62px;color:var(--muted);max-width:720px}
+details.hack p b{color:var(--text);font-weight:500}
+@media (max-width:860px){.path{grid-template-columns:1fr}.phases{display:none}details.hack summary{grid-template-columns:40px 1fr 32px}details.hack p{padding:0 0 22px 50px}}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col{border-radius:24px;padding:clamp(24px,3.4vw,40px);border:1px solid var(--line)}
+.col h3{font-size:22px;letter-spacing:-.03em;font-weight:500;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.col ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.col li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:17px}
+.col.before{color:var(--muted)}
+.col.before li::before{content:"✕";color:#ff6b6b;opacity:.7}
+.col.after{background:linear-gradient(160deg,rgba(196,255,77,.08),rgba(255,255,255,.02) 60%,transparent);border-color:rgba(196,255,77,.25)}
+.col.after li::before{content:"✓";color:var(--accent)}
+@media (max-width:760px){.compare{grid-template-columns:1fr}}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.aud-card{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--card);display:flex;flex-direction:column;gap:14px;min-height:280px;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.aud-card:hover{transform:translateY(-6px);border-color:var(--line-2)}
+.aud-card .n{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.aud-card h3{font-size:28px;letter-spacing:-.04em;font-weight:500;line-height:1;margin-top:auto}
+.aud-card p{color:var(--muted);font-size:16px}
+.aud-card .goal{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+@media (max-width:860px){.aud{grid-template-columns:1fr}.aud-card{min-height:auto}.aud-card h3{margin-top:24px}}
+
+/* author */
+.author{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,90px);align-items:start}
+.quote{font-size:clamp(28px,3.6vw,48px);line-height:1.05;letter-spacing:-.045em;font-weight:500}
+.quote em{font-style:normal;color:#a1a1aa}
+.author-body p{color:#c2c2ca;margin-bottom:18px;font-size:18px}
+.sig{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.sig i{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#9ea3ae 22%,#3a3d47 55%,#0c0c10 80%)}
+.sig b{display:block;font-weight:500}
+.sig small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){.author{grid-template-columns:1fr}}
+
+/* offer */
+.offer{position:relative;overflow:hidden}
+.offer .aurora{inset:10% -20% auto;opacity:.4}
+.offer-grid{display:grid;grid-template-columns:1fr 460px;gap:clamp(32px,6vw,80px);align-items:center}
+.price-card{border-radius:28px;padding:clamp(24px,3vw,36px);background:rgba(14,14,18,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-2);position:relative;box-shadow:0 50px 120px -40px rgba(0,0,0,.9)}
+.price-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(196,255,77,.7),transparent 35%,transparent 65%,rgba(255,255,255,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.pc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#000;padding:6px 10px;border-radius:99px;font-weight:500}
+.pc-name{font-size:24px;font-weight:500;letter-spacing:-.03em}
+.from{color:var(--muted);text-decoration:line-through;font-size:16px;margin-top:18px}
+.price{display:flex;align-items:flex-start;gap:6px;line-height:.85;margin:6px 0 6px}
+.price .cur{font-size:28px;font-weight:500;margin-top:12px;color:var(--muted)}
+.price .val{font-size:clamp(84px,9vw,112px);letter-spacing:-.06em;font-weight:500}
+.price-note{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.stack{list-style:none;display:flex;flex-direction:column;gap:12px;padding:22px 0;border-block:1px solid var(--line);margin-bottom:24px}
+.stack li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px}
+.stack li::before{content:"✓";color:var(--accent)}
+.price-card .btn{width:100%;--h:62px;font-size:17px}
+.secure{text-align:center;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.compare-price{display:flex;flex-direction:column;gap:2px;margin-top:36px;max-width:440px}
+.cp-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:16px}
+.cp-row b{color:var(--text);font-weight:500}
+.cp-row.me{color:var(--text)}
+.cp-row.me b{color:var(--accent)}
+@media (max-width:960px){.offer-grid{grid-template-columns:1fr}}
+
+/* guarantee */
+.guarantee{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px);background:var(--card)}
+.seal{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,rgba(196,255,77,.15),transparent 70%);border:1px dashed rgba(196,255,77,.45)}
+.seal b{font-size:clamp(44px,5vw,60px);letter-spacing:-.05em;font-weight:500;line-height:.9;display:block}
+.seal small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.seal svg{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);animation:spin 24s linear infinite}
+.guarantee h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;font-weight:500;line-height:1.05;margin-bottom:12px}
+.guarantee p{color:var(--muted);max-width:620px}
+@media (max-width:640px){.guarantee{grid-template-columns:1fr;justify-items:start}}
+
+/* faq */
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:24px 0;cursor:pointer;font-size:clamp(19px,2vw,23px);letter-spacing:-.03em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--muted);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--accent)}
+.faq details p{color:var(--muted);padding:0 40px 24px 0}
+
+/* final */
+.final{text-align:center;padding-bottom:clamp(100px,14vw,180px)}
+.final .h2{font-size:clamp(48px,9vw,140px);max-width:1100px;margin:22px auto 26px}
+.final p{color:var(--muted);max-width:520px;margin:0 auto 36px;font-size:18px}
+footer{border-top:1px solid var(--line);padding:28px 0 100px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (min-width:861px){footer{padding-bottom:28px}}
+
+/* sticky mobile cta */
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:99px;background:rgba(18,18,24,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line-2);transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sticky.show{transform:none}
+.sticky .sp{line-height:1.1}
+.sticky .sp b{font-size:18px;letter-spacing:-.03em}
+.sticky .sp small{display:block;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+@media (max-width:860px){.sticky{display:flex}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.split.in .w>span{transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.split .w>span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="noise" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo"><i></i>Antigravidade Club</a>
+    <nav class="nav-mid">
+      <a href="#conquistas">Conquistas</a>
+      <a href="#caminho">O caminho</a>
+      <a href="#quem">Quem ensina</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a href="#oferta" class="btn btn-primary btn-sm">Começar · R$57</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="aurora" aria-hidden="true"><b></b><b></b><b></b></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label scramble">Seu primeiro passo no digital · 90 min</span>
+      <h1 class="split">Do zero à sua <span class="hl">primeira venda</span> <span class="soft">na internet.</span></h1>
+      <p class="lead rv d1">O passo a passo pra <strong>criar uma oferta que as pessoas querem comprar</strong> e colocar ela no ar pra todo mundo ver. Sem enrolação, sem teoria de palco: o que funciona na mão de quem executa.</p>
+      <div class="hero-cta rv d2">
+        <a href="#oferta" class="btn btn-primary">Quero minha primeira venda <span class="arr">→</span></a>
+        <a href="#video" class="btn btn-ghost">Ver a aula grátis</a>
+      </div>
+      <div class="trust rv d3"><span>Acesso imediato</span><span>Garantia de 7 dias</span><span>Pagamento único</span></div>
+    </div>
+    <div class="orb-stage" id="orb" aria-hidden="true">
+      <div class="orb-float">
+        <div class="ring r2"></div>
+        <div class="orb"></div>
+        <div class="ring"></div>
+      </div>
+      <div class="orb-shadow"></div>
+      <div class="chip c1"><span class="ic">◆</span><div><small>Passo 01</small>Oferta pronta</div></div>
+      <div class="chip c2"><span class="ic">↗</span><div><small>Passo 02</small>No ar pra todo mundo</div></div>
+      <div class="chip c3"><span class="ic">R$</span><div><small>Passo 03</small>Primeira venda</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Sua primeira oferta</span><span>Seu primeiro cliente</span><span>Sua primeira venda</span><span>Sua primeira reunião</span><span>Seu próximo salto</span>
+    <span>Sua primeira oferta</span><span>Seu primeiro cliente</span><span>Sua primeira venda</span><span>Sua primeira reunião</span><span>Seu próximo salto</span>
+  </div>
+</div>
+
+<!-- VIDEO -->
+<section id="video" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="split">Assiste antes <span class="soft">de decidir.</span></h2>
+      <p class="rv">Uma amostra de como eu ensino: direto, prático e com exemplo real. Se fizer sentido, o resto está lá embaixo.</p>
+    </div>
+    <div class="video-frame rv" id="vp" data-id="EzI_7okE0R4">
+      <div class="vp-crop"><div id="vp-yt"></div></div>
+      <div class="vp-shield" id="vp-shield" aria-hidden="true"></div>
+      <button class="vp-cover" id="vp-cover" aria-label="Assistir a aula">
+        <img src="https://i.ytimg.com/vi/EzI_7okE0R4/maxresdefault.jpg" alt="" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/EzI_7okE0R4/hqdefault.jpg'">
+        <span class="vp-cover-info">
+          <span class="label">Aula grátis · Caio Lima</span>
+          <span class="vp-cover-title">Seu primeiro passo<br>no digital</span>
+        </span>
+        <span class="vp-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      </button>
+      <div class="vp-center" id="vp-center" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></div>
+      <div class="vp-bar" id="vp-bar">
+        <button class="vp-btn" id="vp-toggle" aria-label="Pausar"><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <span class="vp-time" id="vp-time">0:00</span>
+        <div class="vp-track" id="vp-track"><div class="vp-buf" id="vp-buf"></div><div class="vp-prog" id="vp-prog"></div></div>
+        <span class="vp-time" id="vp-dur">0:00</span>
+        <button class="vp-btn vp-speed" id="vp-speed" aria-label="Velocidade">1x</button>
+        <button class="vp-btn" id="vp-mute" aria-label="Som"><svg class="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 9h4l5-4v14l-5-4H4z"/></svg><svg class="i-muted" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button class="vp-btn" id="vp-fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+    <div class="video-meta"><span>Caio Lima</span><span>Antigravidade Club</span></div>
+  </div>
+</section>
+
+<!-- CONQUISTAS -->
+<section id="conquistas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label scramble">O que você conquista</span>
+        <h2 class="split" style="margin-top:20px">Você sai com <span class="soft">4 coisas na mão.</span></h2>
+      </div>
+      <p class="rv">Não é curso pra assistir e esquecer. Cada passo termina em algo concreto que você aplica no mesmo dia.</p>
+    </div>
+    <div class="wins">
+      <div class="win rv"><span class="n">01</span><h3>Uma oferta que vende</h3><p>Do jeito que o cliente quer comprar, sem precisar baixar o preço pra fechar.</p><span class="tag">Criar</span></div>
+      <div class="win rv d1"><span class="n">02</span><h3>Uma mensagem que pega em 5 segundos</h3><p>Uma frase clara no lugar de dez argumentos técnicos. Quem entende, confia. Quem confia, compra.</p><span class="tag">Comunicar</span></div>
+      <div class="win rv d2"><span class="n">03</span><h3>Um plano pra soltar sua oferta</h3><p>Onde aparecer, o que postar e como anunciar pra sua oferta chegar em quem precisa dela.</p><span class="tag">Lançar</span></div>
+      <div class="win rv d3"><span class="n">04</span><h3>A alavanca do seu próximo salto</h3><p>A única coisa que mais destrava resultado no seu momento. Você para de fazer tudo e foca no que move o ponteiro.</p><span class="tag">Crescer</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMINHO -->
+<section id="caminho" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label scramble">O que tem dentro</span>
+        <h2 class="split" style="margin-top:20px">13 passos. <span class="soft">Na ordem certa.</span></h2>
+      </div>
+      <p class="rv">Um caminho em 4 fases, da ideia até o crescimento. Clica em cada passo pra ver o que você aprende.</p>
+    </div>
+    <div class="path">
+      <div class="phases" id="phases">
+        <button class="phase-btn on" data-t="f1"><div><small>Fase 01 · passos 1–3</small><b>Criar a oferta</b></div><span class="pn">→</span></button>
+        <button class="phase-btn" data-t="f2"><div><small>Fase 02 · passos 4–5</small><b>Vender</b></div><span class="pn">→</span></button>
+        <button class="phase-btn" data-t="f3"><div><small>Fase 03 · passos 6–10</small><b>Soltar pro mundo</b></div><span class="pn">→</span></button>
+        <button class="phase-btn" data-t="f4"><div><small>Fase 04 · passos 11–13</small><b>Crescer e sustentar</b></div><span class="pn">→</span></button>
+      </div>
+      <div class="hacks">
+        <div class="phase-title" id="f1">Fase 01 — Criar a oferta</div>
+        <details class="hack" open><summary><span class="hn">01</span><span class="ht">A clareza que vende</span><span class="pm">+</span></summary><p>Quanto mais fácil de entender, mais gera confiança e mais vende. Você aprende a trocar dez argumentos técnicos por <b>uma frase que qualquer um pega em 5 segundos.</b></p></details>
+        <details class="hack"><summary><span class="hn">02</span><span class="ht">O gancho que para o dedo</span><span class="pm">+</span></summary><p>70% da decisão de continuar acontece nos 3 primeiros segundos. Você aprende <b>as fórmulas de gancho que prendem a atenção</b> em anúncio, post, e-mail e vídeo.</p></details>
+        <details class="hack"><summary><span class="hn">03</span><span class="ht">A oferta irresistível</span><span class="pm">+</span></summary><p>A maioria não tem problema de tráfego, tem problema de oferta. Você aprende <b>as três alavancas pra tornar qualquer oferta irresistível</b>, sem baixar o preço.</p></details>
+
+        <div class="phase-title" id="f2">Fase 02 — Vender</div>
+        <details class="hack"><summary><span class="hn">04</span><span class="ht">Os frameworks de venda</span><span class="pm">+</span></summary><p>Os métodos de venda que mais convertem, em linguagem de gente. Você aprende a <b>conduzir a conversa com perguntas</b> em vez de empurrar.</p></details>
+        <details class="hack"><summary><span class="hn">05</span><span class="ht">O público certo, no estágio certo</span><span class="pm">+</span></summary><p>Falar a coisa certa pra pessoa errada não vende. Você aprende <b>os estágios de consciência do cliente</b> e o que dizer pra cada um.</p></details>
+
+        <div class="phase-title" id="f3">Fase 03 — Soltar pro mundo</div>
+        <details class="hack"><summary><span class="hn">06</span><span class="ht">Os três modelos de crescimento</span><span class="pm">+</span></summary><p>Funil, flywheel e a jornada real de compra. Você descobre <b>qual modelo descreve o seu negócio</b> e para de gastar energia no lugar errado.</p></details>
+        <details class="hack"><summary><span class="hn">07</span><span class="ht">O coeficiente viral</span><span class="pm">+</span></summary><p>Como fazer <b>cada cliente trazer outro cliente.</b> Você aprende a colocar o convite dentro do próprio produto e transformar crescimento pago em orgânico.</p></details>
+        <details class="hack"><summary><span class="hn">08</span><span class="ht">Os loops de crescimento</span><span class="pm">+</span></summary><p>O mecanismo que faz o crescimento girar sem você empurrar: <b>ciclos em que a saída de uma etapa alimenta a próxima.</b></p></details>
+        <details class="hack"><summary><span class="hn">09</span><span class="ht">Construir audiência</span><span class="pm">+</span></summary><p>Quem tem audiência para de alugar atenção e vira dono dela. Você aprende a <b>escolher e dominar um canal</b> pra construir o ativo mais barato que existe.</p></details>
+        <details class="hack"><summary><span class="hn">10</span><span class="ht">O modelo de anúncios de hoje</span><span class="pm">+</span></summary><p>O anúncio hoje funciona ao contrário do que te ensinaram. Você aprende <b>por que o criativo virou a segmentação</b> e como montar campanha pro algoritmo atual.</p></details>
+
+        <div class="phase-title" id="f4">Fase 04 — Crescer e sustentar</div>
+        <details class="hack"><summary><span class="hn">11</span><span class="ht">Retenção e LTV</span><span class="pm">+</span></summary><p>Atrair é caro, reter é lucrativo. Você aprende a <b>aumentar o tempo de vida do cliente</b> e fazer cada venda valer mais.</p></details>
+        <details class="hack"><summary><span class="hn">12</span><span class="ht">Ativação: a primeira vitória</span><span class="pm">+</span></summary><p>Se o cliente não sente o valor rápido, ele vai embora. Você aprende a <b>desenhar os primeiros passos pra ele ganhar logo no começo.</b></p></details>
+        <details class="hack"><summary><span class="hn">13</span><span class="ht">A alavanca única</span><span class="pm">+</span></summary><p>De nada adianta saber tudo e não fazer nada. Você aprende a <b>achar a única alavanca que mais destrava resultado</b> no seu momento, e a focar nela.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES / DEPOIS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="split">O que muda <span class="soft">em 90 minutos.</span></h2>
+      <p class="rv">A diferença entre quem trava e quem vende quase nunca é talento. É saber a ordem das coisas.</p>
+    </div>
+    <div class="compare">
+      <div class="col before rv"><h3>Hoje</h3><ul>
+        <li>Tem uma ideia, mas não sabe como transformar em algo que se vende</li>
+        <li>Posta, posta e ninguém entende o que você oferece</li>
+        <li>Acha que o problema é falta de seguidor ou de tráfego</li>
+        <li>Tenta tudo ao mesmo tempo e não sai do lugar</li>
+      </ul></div>
+      <div class="col after rv d1"><h3>Depois do primeiro passo</h3><ul>
+        <li>Tem uma oferta clara, com preço e promessa que fazem sentido</li>
+        <li>Explica o que faz em uma frase, e as pessoas pedem pra comprar</li>
+        <li>Sabe onde aparecer e como anunciar pra chegar em quem compra</li>
+        <li>Foca na única alavanca que mais destrava o seu próximo resultado</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRA QUEM -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label scramble">Pra quem é</span>
+        <h2 class="split" style="margin-top:20px">Escolhe <span class="soft">o seu salto.</span></h2>
+      </div>
+      <p class="rv">Serve pra quem está começando do zero e pra quem já roda, mas sente que travou.</p>
+    </div>
+    <div class="aud">
+      <div class="aud-card rv"><span class="n">01</span><span class="goal">Meta: a primeira venda</span><h3>Quem quer começar</h3><p>Sai do zero com o mapa que a maioria leva anos pra montar: da oferta ao primeiro cliente.</p></div>
+      <div class="aud-card rv d1"><span class="n">02</span><span class="goal">Meta: escalar</span><h3>Dono de negócio</h3><p>Enxerga onde o crescimento travou, cobra o que seu produto vale e cresce sem depender de sorte.</p></div>
+      <div class="aud-card rv d2"><span class="n">03</span><span class="goal">Meta: subir de nível</span><h3>Profissional de marketing</h3><p>Domina os frameworks que separam quem só executa tática de quem pensa crescimento como sistema.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOR -->
+<section id="quem" style="padding-top:0">
+  <div class="wrap author">
+    <div>
+      <span class="label scramble">Quem ensina</span>
+      <p class="quote split" style="margin-top:24px">Eu não vendo curso ensinando a vender curso. <em>Eu ensino o que apliquei com dinheiro real na mesa.</em></p>
+    </div>
+    <div class="author-body rv">
+      <p>Aprendi marketing e growth operando de verdade: meta pra bater, conta chegando todo mês e empresa que fatura de verdade, não slide de palco.</p>
+      <p>Nesse caminho vi negócio bom quebrar por falta de método, e negócio simples explodir porque puxou as alavancas certas.</p>
+      <p>Esses 13 passos são o que eu destilei disso. Não é o que eu li. É o que eu apliquei e vi funcionar. É o mapa que eu queria ter tido quando comecei.</p>
+      <div class="sig"><i></i><div><b>Caio Lima</b><small>Fundador · Antigravidade Club</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta" class="offer">
+  <div class="aurora" aria-hidden="true"><b></b><b></b><b></b></div>
+  <div class="wrap offer-grid">
+    <div>
+      <span class="label scramble">Sua vez</span>
+      <h2 class="h2 split" style="margin-top:20px">Sua primeira venda <span class="soft">custa menos que um lanche.</span></h2>
+      <div class="compare-price rv">
+        <div class="cp-row"><span>Um lanche no delivery</span><b>~R$60</b></div>
+        <div class="cp-row"><span>Um mês de ferramenta que você nem usa</span><b>~R$100</b></div>
+        <div class="cp-row"><span>Anos tentando sozinho</span><b>incalculável</b></div>
+        <div class="cp-row me"><span>Seu Primeiro Passo no Digital</span><b>R$57</b></div>
+      </div>
+    </div>
+    <div class="price-card rv d1">
+      <div class="pc-top"><span class="pc-name">Seu Primeiro Passo no Digital</span><span class="badge">−55%</span></div>
+      <div class="from">De R$127</div>
+      <div class="price"><span class="cur">R$</span><span class="val">57</span></div>
+      <div class="price-note">Pagamento único · acesso vitalício</div>
+      <ul class="stack">
+        <li>Os 13 passos completos, ~90 min direto ao ponto</li>
+        <li>O caminho da oferta ao lançamento, na ordem certa</li>
+        <li>Serve pra começar do zero, escalar ou vender mais</li>
+        <li>Acesso vitalício, assiste quantas vezes quiser</li>
+        <li>Garantia incondicional de 7 dias</li>
+      </ul>
+      <a href="https://pay.cakto.com.br/qk63m4e_967947" class="btn btn-primary">Garantir meu acesso agora <span class="arr">→</span></a>
+      <div class="secure">🔒 Compra segura · acesso liberado na hora</div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="guarantee rv">
+      <div class="seal">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="JetBrains Mono" font-size="11" letter-spacing="4" fill="#8d8d97"><textPath href="#cp">RISCO ZERO · RISCO ZERO · RISCO ZERO · RISCO ZERO ·</textPath></text></svg>
+        <div><b>7</b><small>dias</small></div>
+      </div>
+      <div>
+        <h3>Se não valer, você recebe tudo de volta.</h3>
+        <p>Assiste, aplica e, se em até 7 dias achar que não valeu cada centavo, é só pedir o reembolso. Sem pergunta, sem burocracia. O risco é meu, não seu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="label scramble">Dúvidas</span><h2 class="split" style="margin-top:20px">Antes <span class="soft">de começar.</span></h2></div>
+    </div>
+    <div class="faq">
+      <details><summary>Preciso já ter um produto ou negócio?</summary><p>Não. O curso começa justamente pela criação da oferta. Se você ainda não tem nada, sai sabendo o que vender e como apresentar. Se já tem, sai sabendo como vender mais.</p></details>
+      <details><summary>Serve pra quem está começando do zero?</summary><p>Sim. A linguagem é simples e os passos vêm na ordem certa: primeiro criar, depois vender, depois soltar pro mundo e por último crescer.</p></details>
+      <details><summary>Quanto tempo eu preciso pra assistir?</summary><p>São cerca de 90 minutos no total. Dá pra ver numa tarde e começar a aplicar no mesmo dia.</p></details>
+      <details><summary>Como recebo o acesso?</summary><p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail. É vitalício: você assiste quantas vezes quiser.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Pediu, recebeu o dinheiro de volta.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" style="padding-top:0">
+  <div class="wrap">
+    <span class="label scramble">Última chamada</span>
+    <h2 class="h2 split">Tira a ideia <span class="soft">do chão.</span></h2>
+    <p class="rv">90 minutos separam você da sua primeira oferta no ar. O próximo salto começa agora.</p>
+    <a href="https://pay.cakto.com.br/qk63m4e_967947" class="btn btn-primary rv">Quero começar por R$57 <span class="arr">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 · Antigravidade Club</span><span>Sem coach, sem guru, sem hype 🚀</span></div></footer>
+
+<div class="sticky" id="sticky">
+  <div class="sp"><small>Primeiro Passo no Digital</small><b>R$57</b> <small style="display:inline">· garantia 7 dias</small></div>
+  <a href="https://pay.cakto.com.br/qk63m4e_967947" class="btn btn-primary btn-sm">Garantir acesso</a>
+</div>
+
+<script>
+(()=>{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // split headings into words
+  document.querySelectorAll('.split').forEach(el=>{
+    const walk = node=>{
+      [...node.childNodes].forEach(n=>{
+        if(n.nodeType===3){
+          const frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(t=>{
+            if(!t) return;
+            if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(t));return;}
+            const w=document.createElement('span');w.className='w';
+            const i=document.createElement('span');i.textContent=t;w.appendChild(i);frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if(n.nodeType===1) walk(n);
+      });
+    };
+    walk(el);
+    el.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(i*0.045)+'s');
+  });
+
+  // scramble labels
+  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*';
+  const scramble=el=>{
+    const final=el.dataset.t||(el.dataset.t=el.textContent);
+    let f=0;const total=final.length*1.4;
+    const tick=()=>{
+      el.textContent=final.split('').map((c,i)=> c===' '||i< f/1.4 ? c : chars[Math.random()*chars.length|0]).join('');
+      if(f++<total) requestAnimationFrame(tick); else el.textContent=final;
+    };tick();
+  };
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if(e.target.classList.contains('scramble') && !reduce) scramble(e.target);
+    io.unobserve(e.target);
+  }),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.split,.scramble').forEach(el=>io.observe(el));
+
+  // nav + sticky
+  const nav=document.getElementById('nav'),sticky=document.getElementById('sticky'),offer=document.getElementById('oferta');
+  const onScroll=()=>{
+    nav.classList.toggle('scrolled',scrollY>20);
+    const r=offer.getBoundingClientRect();
+    const inOffer=r.top<innerHeight&&r.bottom>0;
+    sticky.classList.toggle('show',scrollY>innerHeight*.8&&!inOffer);
+  };
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // orb parallax
+  const orb=document.getElementById('orb');
+  if(!reduce && matchMedia('(pointer:fine)').matches){
+    addEventListener('mousemove',e=>{
+      const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+      orb.style.transform=`translate(${x*-24}px,${y*-24}px) rotateY(${x*10}deg) rotateX(${y*-10}deg)`;
+    });
+    orb.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';
+  }
+
+  // phases nav
+  const btns=[...document.querySelectorAll('.phase-btn')];
+  btns.forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})));
+  const pio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){btns.forEach(b=>b.classList.toggle('on',b.dataset.t===e.target.id));}
+  }),{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('.phase-title').forEach(t=>pio.observe(t));
+})();
+
+/* player com a identidade da página (YouTube IFrame API, sem os controles do YouTube) */
+(()=>{
+  const fr=document.getElementById('vp'); if(!fr) return;
+  const $=id=>document.getElementById(id);
+  const cover=$('vp-cover'),shield=$('vp-shield'),prog=$('vp-prog'),buf=$('vp-buf'),track=$('vp-track'),
+        tNow=$('vp-time'),tDur=$('vp-dur'),speedBtn=$('vp-speed');
+  let player,ready=false,timer,hideT;
+  const fmt=s=>{s=Math.max(0,s|0);const h=s/3600|0,m=(s%3600)/60|0,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+  const loadApi=()=>new Promise(res=>{
+    if(window.YT&&YT.Player) return res();
+    const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};
+    const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+  });
+  const tick=()=>{
+    if(!ready) return;
+    const d=player.getDuration()||0,c=player.getCurrentTime()||0;
+    prog.style.width=d?(c/d*100)+'%':0;buf.style.width=(player.getVideoLoadedFraction()*100)+'%';
+    tNow.textContent=fmt(c);tDur.textContent=fmt(d);
+  };
+  const setPaused=p=>fr.classList.toggle('paused',p);
+  const ytUrl='https://youtu.be/'+fr.dataset.id;
+  const fallback=()=>{ // se o YouTube recusar o player, abre o vídeo no YouTube em vez de mostrar erro
+    fr.classList.remove('started','paused');
+    const lbl=cover.querySelector('.label'); if(lbl) lbl.textContent='Assistir no YouTube ↗';
+    cover.onclick=e=>{e.stopImmediatePropagation();open(ytUrl,'_blank','noopener');};
+  };
+  const start=async()=>{
+    if(location.protocol==='file:'){open(ytUrl,'_blank','noopener');return;} // aberto como arquivo: o YouTube bloqueia (erro 153)
+    fr.classList.add('started');
+    if(player){player.playVideo();return;}
+    await loadApi();
+    player=new YT.Player('vp-yt',{
+      videoId:fr.dataset.id,
+      playerVars:{origin:location.origin,widget_referrer:location.href,enablejsapi:1,autoplay:1,controls:0,rel:0,modestbranding:1,playsinline:1,disablekb:1,iv_load_policy:3,fs:0,cc_load_policy:0},
+      events:{
+        onError:fallback,
+        onReady:e=>{ready=true;e.target.playVideo();timer=setInterval(tick,250);},
+        onStateChange:e=>{
+          if(e.data===YT.PlayerState.PLAYING) setPaused(false);
+          if(e.data===YT.PlayerState.PAUSED) setPaused(true);
+          if(e.data===YT.PlayerState.ENDED){setPaused(true);fr.classList.remove('started');player.seekTo(0);player.pauseVideo();}
+        }
+      }
+    });
+  };
+  const toggle=()=>{if(!ready) return;player.getPlayerState()===YT.PlayerState.PLAYING?player.pauseVideo():player.playVideo();};
+  cover.addEventListener('click',start);
+  shield.addEventListener('click',()=>{
+    if(!fr.classList.contains('started')) return start();
+    if(matchMedia('(pointer:coarse)').matches && !fr.classList.contains('touch')){ // 1º toque no celular mostra a barra
+      fr.classList.add('touch');clearTimeout(hideT);hideT=setTimeout(()=>fr.classList.remove('touch'),3000);return;
+    }
+    toggle();
+  });
+  $('vp-toggle').addEventListener('click',toggle);
+  $('vp-mute').addEventListener('click',()=>{if(!ready) return;player.isMuted()?player.unMute():player.mute();fr.classList.toggle('muted',!player.isMuted());});
+  const speeds=[1,1.25,1.5,2];let si=0;
+  speedBtn.addEventListener('click',()=>{if(!ready) return;si=(si+1)%speeds.length;player.setPlaybackRate(speeds[si]);speedBtn.textContent=speeds[si]+'x';});
+  const seek=e=>{if(!ready) return;const r=track.getBoundingClientRect();const p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));player.seekTo(p*player.getDuration(),true);prog.style.width=p*100+'%';};
+  let drag=false;
+  track.addEventListener('pointerdown',e=>{drag=true;track.setPointerCapture(e.pointerId);seek(e);});
+  track.addEventListener('pointermove',e=>drag&&seek(e));
+  track.addEventListener('pointerup',()=>drag=false);
+  $('vp-fs').addEventListener('click',()=>{
+    if(document.fullscreenElement) return document.exitFullscreen();
+    if(fr.requestFullscreen) fr.requestFullscreen();
+    else if(fr.webkitRequestFullscreen) fr.webkitRequestFullscreen();
+    else { const f=fr.querySelector('iframe'); f&&f.webkitEnterFullscreen&&f.webkitEnterFullscreen(); }
+  });
+  addEventListener('keydown',e=>{
+    if(!fr.classList.contains('started')||!ready) return;
+    const r=fr.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle();}
+  });
+})();
+</script>
+</body>
+</html>
