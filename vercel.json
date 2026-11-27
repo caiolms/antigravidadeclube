@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/IA-BF", "destination": "https://ia-bf.vercel.app/" },
+    { "source": "/IA-BF/:path*", "destination": "https://ia-bf.vercel.app/:path*" },
+    { "source": "/ia-bf", "destination": "https://ia-bf.vercel.app/" },
+    { "source": "/ia-bf/:path*", "destination": "https://ia-bf.vercel.app/:path*" }
+  ]
+}
